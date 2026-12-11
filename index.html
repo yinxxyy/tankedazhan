@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="手机网页版坦克大战，支持触屏摇杆与键盘操作，可直接部署到 GitHub Pages。">
+  <title>坦克大战 · 手机版</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <div>
+          <strong>坦克大战</strong>
+          <small>MOBILE CLASSIC</small>
+        </div>
+      </div>
+
+      <div class="hud" aria-label="游戏状态">
+        <div class="hud-item"><span>关卡</span><b id="hud-level">1/3</b></div>
+        <div class="hud-item"><span>生命</span><b id="hud-lives">3</b></div>
+        <div class="hud-item"><span>得分</span><b id="hud-score">00000</b></div>
+        <div class="hud-item"><span>敌军</span><b id="hud-enemy">0</b></div>
+      </div>
+
+      <div class="top-actions">
+          <button id="sound-btn" class="chip" type="button">音效 开</button>
+        <button id="pause-btn" class="chip" type="button">暂停</button>
+    </div>
+  </header>
+
+  <main class="stage-wrap">
+    <canvas id="game" width="480" height="480" aria-label="坦克大战游戏画面"></canvas>
+    <div id="overlay" class="overlay" role="dialog" aria-modal="true">
+      <div class="overlay-card">
+        <div class="overlay-badge">BATTLE CITY</div>
+        <h1 id="overlay-title">坦克大战</h1>
+        <p id="overlay-desc"></p>
+        <button id="overlay-btn" class="primary-btn" type="button">开始游戏</button>
+        <div class="overlay-help">
+          手机：左侧摇杆移动，右侧按钮开火<br>
+          电脑：方向键 / WASD 移动，空格 / J 开火，P 暂停
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section class="controls" aria-label="触控操作区">
+    <div class="joystick" id="joystick" aria-label="方向摇杆">
+      <div class="joystick-ring"></div>
+      <div class="joystick-knob" id="joystick-knob"></div>
+      <span class="joystick-label">移动</span>
+    </div>
+
+    <div class="control-hint">
+      <div class="hint-line"><i class="dot cyan"></i>保护基地，消灭敌军</div>
+      <div class="hint-line"><i class="dot orange"></i>砖墙可击穿，钢墙不可破</div>
+      <button id="restart-btn" class="text-btn" type="button">重新开始</button>
+    </div>
+
+    <button id="fire-btn" class="fire-btn" type="button" aria-label="开火按钮">
+      <span class="fire-core">开火</span>
+      <small>长按连射</small>
+    </button>
+  </section>
+
+  <footer class="footer">纯前端实现 · 无依赖 · 支持 GitHub Pages</footer>
+  </div>
+
+  <script src="js/game.js"></script>
+</body>
+</html>
